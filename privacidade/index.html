@@ -56,7 +56,7 @@
       padding: 0;
       width: 100%;
       max-width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-dark);
       color: var(--text-main);
@@ -354,19 +354,29 @@
       display: grid;
       grid-template-columns: minmax(240px, 280px) 1fr;
       gap: clamp(20px, 3.5vw, 40px);
+      align-items: start;
       position: relative;
     }
 
-    /* --- SIDEBAR (DESKTOP STICKY & MOBILE DRAWER) --- */
+    /* --- SIDEBAR (DESKTOP STICKY COM ROLAGEM AUTOMÁTICA & MOBILE DRAWER) --- */
     aside {
       position: sticky;
-      top: 30px;
-      height: fit-content;
+      top: 24px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(139, 92, 246, 0.35) transparent;
+      border-radius: var(--radius-xl);
       z-index: 100;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    aside::-webkit-scrollbar { width: 3px; }
+    aside::-webkit-scrollbar { width: 4px; }
+    aside::-webkit-scrollbar-track { background: transparent; }
+    aside::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.35);
+      border-radius: 4px;
+    }
 
     .nav-card {
       background: var(--glass-bg);
@@ -2629,9 +2639,11 @@
         observer.observe(section);
       });
 
-      // 3. SPY SIDEBAR NAVIGATION & HIGHLIGHT
+      // 3. SPY SIDEBAR NAVIGATION & HIGHLIGHT COM AUTO-SCROLL DO MENU
       const allNavTargets = document.querySelectorAll('section, .app-header');
       const navLinks = document.querySelectorAll('nav a');
+      const sidebar = document.getElementById('sidebarNav');
+      let lastActiveId = '';
 
       const updateActiveNav = () => {
         let current = '';
@@ -2645,19 +2657,49 @@
           }
         });
 
+        // Se chegou no final da página, garante que a última seção (contato) fique ativa
+        if ((window.innerHeight + window.pageYOffset) >= document.documentElement.scrollHeight - 40) {
+          const lastTarget = allNavTargets[allNavTargets.length - 1];
+          if (lastTarget) current = lastTarget.getAttribute('id');
+        }
+
         if (!current && window.pageYOffset < 300) {
           current = 'intro';
         }
 
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-          }
-        });
+        if (current && current !== lastActiveId) {
+          lastActiveId = current;
+
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+              link.classList.add('active');
+
+              // Rola a barra lateral automaticamente se o item ativo estiver fora da área visível
+              if (sidebar && sidebar.scrollHeight > sidebar.clientHeight) {
+                const sidebarRect = sidebar.getBoundingClientRect();
+                const linkRect = link.getBoundingClientRect();
+                const padding = 24;
+
+                if (linkRect.bottom > sidebarRect.bottom - padding) {
+                  sidebar.scrollBy({
+                    top: linkRect.bottom - sidebarRect.bottom + padding,
+                    behavior: 'smooth'
+                  });
+                } else if (linkRect.top < sidebarRect.top + padding) {
+                  sidebar.scrollBy({
+                    top: linkRect.top - sidebarRect.top - padding,
+                    behavior: 'smooth'
+                  });
+                }
+              }
+            }
+          });
+        }
       };
 
       window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
 
       // 4. BOTÃO VOLTAR AO TOPO
       const backToTopBtn = document.getElementById('backToTop');
@@ -2677,7 +2719,6 @@
 
       // 5. MENU MOBILE TOGGLE E OVERLAY
       const mobileBtn = document.getElementById('mobileNavBtn');
-      const sidebar = document.getElementById('sidebarNav');
       const overlay = document.getElementById('mobileOverlay');
 
       const toggleMobileMenu = (open) => {
