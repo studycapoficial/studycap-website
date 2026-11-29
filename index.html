@@ -5,8 +5,8 @@
   <title>StudyCap - App de Estudos com IA, Flashcards e Simulados</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080313">
-  <meta name="description" content="Organize seus estudos com o StudyCap: o melhor app de estudos com Mari IA, flashcards, simulados ENEM, cronograma, notas, agenda e método Pomodoro em um só app. Baixe agora!">
-  <meta name="keywords" content="app de estudo, aplicativo de estudos, app para estudar, StudyCap, Study Cap, studycap app, organização de estudos, pomodoro, mari ia, flashcards, simulados enem, cronograma de estudos">
+  <meta name="description" content="Organize seus estudos com o StudyCap: o melhor app de estudos com Mari IA, flashcards, simulados ENEM, cronograma, notas, agenda, Web Study e método Pomodoro em um só app. Baixe agora!">
+  <meta name="keywords" content="app de estudo, aplicativo de estudos, app para estudar, StudyCap, Study Cap, studycap app, organização de estudos, pomodoro, mari ia, flashcards, simulados enem, cronograma de estudos, web study">
    
   <link rel="icon" href="Nova.png" type="image/png">
   <link rel="apple-touch-icon" href="Nova.png">
@@ -38,7 +38,7 @@
     "alternateName": ["Study Cap", "StudyCap App", "Study Cap App", "App de Estudos StudyCap", "Aplicativo de Estudos StudyCap"],
     "operatingSystem": "ANDROID, WINDOWS, IOS",
     "applicationCategory": "EducationalApplication",
-    "keywords": "app de estudo, aplicativo de estudos, app para estudar, simulados enem, flashcards, cronograma de estudos, pomodoro, mari ia",
+    "keywords": "app de estudo, aplicativo de estudos, app para estudar, simulados enem, flashcards, cronograma de estudos, pomodoro, mari ia, web study",
     "image": "https://studycap.app/site.png",
     "url": "https://studycap.app/",
     "author": {
@@ -100,10 +100,9 @@
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
-      contain: strict; /* Isola paint/layout da renderização da página */
-      transform: translateZ(0); /* Força camada de composição na GPU */
+      contain: strict;
+      transform: translateZ(0);
       background:
-        /* Glows convertidos de div+blur para radial-gradient */
         radial-gradient(circle at 12% 10%, rgba(148, 44, 255, 0.16) 0%, transparent 45%),
         radial-gradient(circle at 88% 90%, rgba(76, 25, 217, 0.18) 0%, transparent 40%),
         radial-gradient(circle at 5% 50%, rgba(101, 163, 13, 0.10) 0%, transparent 35%),
@@ -566,12 +565,13 @@
       justify-content: flex-start;
       height: 100%;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
     }
     
     .card:hover {
       border-color: rgba(163, 230, 53, 0.45);
       background: rgba(26, 20, 46, 0.95);
+      transform: translateY(-2px);
     }
 
     .card-icon {
@@ -818,9 +818,9 @@
             <span data-i18n="btn_app_store">App Store (Em Breve)</span>
           </a>
 
-          <a class="btn-store coming-soon" aria-disabled="true">
+          <a class="btn-store">
             <img src="windows.png" alt="Windows" class="store-icon" onerror="this.style.display='none'">
-            <span data-i18n="btn_windows">Windows (Em Breve)</span>
+            <span data-i18n="btn_windows">Windows (Em Teste fechado)</span>
           </a>
         </div>
       </div>
@@ -851,13 +851,13 @@
         <div class="card card-featured">
           <div class="card-icon">
             <svg viewBox="0 0 24 24">
-              <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z" />
-              <path d="M20 4l.8 2.4h2.2l-1.8 1.4.8 2.4-1.8-1.4-1.8 1.4.8-2.4-1.8-1.4h2.2z" style="transform: scale(0.6); transform-origin: 20px 4px;"/>
-              <path d="M4 16l.8 2.4h2.2l-1.8 1.4.8 2.4-1.8-1.4-1.8 1.4.8-2.4-1.8-1.4h2.2z" style="transform: scale(0.5); transform-origin: 4px 16px;"/>
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
             </svg>
           </div>
-          <h3 data-i18n="feat1_title">Mari IA</h3>
-          <p data-i18n="feat1_desc">Tire dúvidas acadêmicas instantaneamente com nossa inteligência artificial integrada ao StudyCap.</p>
+          <h3 data-i18n="feat_webstudy_title">Web Study</h3>
+          <p data-i18n="feat_webstudy_desc">Navegador integrado dentro do próprio app para pesquisar artigos, videoaulas e referências na web sem sair do seu ambiente de foco.</p>
         </div>
 
         <div class="card card-featured">
@@ -977,9 +977,10 @@
         nav_about: 'Sobre', nav_features: 'Funcionalidades', nav_support: 'Suporte',
         hero_title: 'Estude de forma<br>inteligente.',
         hero_subtitle: 'Organize suas notas, use Inteligência Artificial e domine o método Pomodoro. Tudo em um só lugar.',
-        btn_google_play: 'Google Play (Em Teste fechado)', btn_app_store: 'App Store (Em Breve)', btn_windows: 'Windows (Em Breve)',
+        btn_google_play: 'Google Play (Em Teste fechado)', btn_app_store: 'App Store (Em Breve)', btn_windows: 'Windows (Em Teste fechado)',
         features_title: 'Recursos Principais', features_subtitle: 'Tudo o que você precisa para alcançar seus objetivos acadêmicos',
         feat1_title: 'Mari IA', feat1_desc: 'Tire dúvidas acadêmicas instantaneamente com nossa inteligência artificial integrada ao StudyCap.',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'Navegador integrado dentro do próprio app para pesquisar artigos, videoaulas e referências na web sem sair do seu ambiente de foco.',
         feat_flashcards_title: 'Flashcards', feat_flashcards_desc: 'Crie cartões de perguntas e respostas para revisar conteúdos, memorizar conceitos e reforçar o aprendizado de forma prática e interativa.',
         feat2_title: 'Provas e questões do ENEM', feat2_desc: 'Acesse provas dentro do aplicativo e responda às questões para praticar, revisar conteúdos e se familiarizar com o formato do exame.',
         feat3_title: 'Cronograma de estudos', feat3_desc: 'Planeje matérias, atividades e sessões de estudo ao longo dos dias, criando uma visão mais organizada da sua rotina e dos seus objetivos.',
@@ -997,9 +998,10 @@
         nav_about: 'Sobre', nav_features: 'Funcionalidades', nav_support: 'Suporte',
         hero_title: 'Estude de forma<br>inteligente.',
         hero_subtitle: 'Organize as suas notas, use Inteligência Artificial e domine o método Pomodoro. Tudo num só lugar.',
-        btn_google_play: 'Google Play (Em Teste fechado)', btn_app_store: 'App Store (Em Breve)', btn_windows: 'Windows (Em Breve)',
+        btn_google_play: 'Google Play (Em Teste fechado)', btn_app_store: 'App Store (Em Breve)', btn_windows: 'Windows (Em Teste fechado)',
         features_title: 'Recursos Principais', features_subtitle: 'Tudo o que precisa para alcançar os seus objetivos académicos',
         feat1_title: 'Mari IA', feat1_desc: 'Tire dúvidas académicas instantaneamente com a nossa inteligência artificial integrada no StudyCap.',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'Navegador integrado na própria aplicação para pesquisar artigos, videoaulas e referências na web sem sair do seu ambiente de foco.',
         feat_flashcards_title: 'Flashcards', feat_flashcards_desc: 'Crie cartões de perguntas e respostas para rever matérias, memorizar conceitos e reforçar a aprendizagem.',
         feat2_title: 'Exames e questões', feat2_desc: 'Aceda a exames na aplicação e responda a questões para praticar, rever matérias e familiarizar-se com os formatos.',
         feat3_title: 'Horário de estudos', feat3_desc: 'Planeie disciplinas, atividades e sessões de estudo ao longo dos dias, obtendo uma rotina organizada.',
@@ -1017,9 +1019,10 @@
         nav_about: 'About', nav_features: 'Features', nav_support: 'Support',
         hero_title: 'Study smarter,<br>not harder.',
         hero_subtitle: 'Organize your notes, leverage Artificial Intelligence, and master the Pomodoro method. All in one place.',
-        btn_google_play: 'Google Play (Closed Beta)', btn_app_store: 'App Store (Coming Soon)', btn_windows: 'Windows (Coming Soon)',
+        btn_google_play: 'Google Play (Closed Beta)', btn_app_store: 'App Store (Coming Soon)', btn_windows: 'Windows (Closed Beta)',
         features_title: 'Key Features', features_subtitle: 'Everything you need to reach your academic goals',
         feat1_title: 'Mari AI', feat1_desc: 'Clear academic doubts instantly with our built-in artificial intelligence in StudyCap.',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'Built-in in-app browser to research articles, video lessons, and online references without leaving your focused workspace.',
         feat_flashcards_title: 'Flashcards', feat_flashcards_desc: 'Create question-and-answer flashcards to review content, memorize key concepts, and boost active recall interactively.',
         feat2_title: 'Exams & Practice Questions', feat2_desc: 'Access exam papers directly inside the app, practice questions, and review core subjects with ease.',
         feat3_title: 'Study Schedule', feat3_desc: 'Plan subjects, tasks, and study sessions throughout the week for a well-structured daily routine.',
@@ -1037,9 +1040,10 @@
         nav_about: 'Acerca de', nav_features: 'Funciones', nav_support: 'Soporte',
         hero_title: 'Estudia de forma<br>inteligente.',
         hero_subtitle: 'Organiza tus notas, usa Inteligencia Artificial e domina el método Pomodoro. Todo en un solo lugar.',
-        btn_google_play: 'Google Play (Prueba cerrada)', btn_app_store: 'App Store (Próximamente)', btn_windows: 'Windows (Próximamente)',
+        btn_google_play: 'Google Play (Prueba cerrada)', btn_app_store: 'App Store (Próximamente)', btn_windows: 'Windows (Prueba cerrada)',
         features_title: 'Funciones Principales', features_subtitle: 'Todo lo que necesitas para alcanzar tus metas académicas',
         feat1_title: 'Mari IA', feat1_desc: 'Resuelve dudas al instante con nuestra inteligencia artificial integrada en StudyCap.',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'Navegador integrado dentro de la propia app para buscar artículos, videoclases y referencias web sin salir de tu espacio de enfoque.',
         feat_flashcards_title: 'Flashcards', feat_flashcards_desc: 'Crea tarjetas de preguntas y respuestas para repasar temas, memorizar conceptos y reforzar el aprendizaje de forma interactiva.',
         feat2_title: 'Exámenes y Preguntas', feat2_desc: 'Accede a exámenes dentro de la app y practica preguntas para repasar contenidos y adaptarte al formato.',
         feat3_title: 'Cronograma de estudios', feat3_desc: 'Planifica materias, tareas y sesiones de estudio para tener una rutina perfectamente organizada.',
@@ -1049,17 +1053,18 @@
         feat7_title: 'Agenda', feat7_desc: 'Apunta compromisos, exámenes y fechas límite en un calendario claro y dinámico.',
         feat8_title: 'Estadísticas', feat8_desc: 'Analiza tu progreso y visualiza tus logros de estudio a lo largo de todo el mes.',
         feat9_title: 'Cloud Sync', feat9_desc: 'Datos guardados localmente con sincronización en la nube para acceder desde donde quieras.',
-        support_title: '¿Preguntas o sugerencias?', support_subtitle: 'Mejoramos constantemente para ofrecer la melhor herramienta a tus estudios.', btn_support: 'Contactar Soporte',
-        footer_about: 'Acerca de la App', footer_features: 'Funciones', footer_privacy: 'Privacidade', footer_delete: 'Eliminar Cuenta', footer_terms: 'Términos de Uso', footer_copy: '© 2026 StudyCap. Elevando tu productividad al máximo.'
+        support_title: '¿Preguntas o sugerencias?', support_subtitle: 'Mejoramos constantemente para ofrecer la mejor herramienta a tus estudios.', btn_support: 'Contactar Soporte',
+        footer_about: 'Acerca de la App', footer_features: 'Funciones', footer_privacy: 'Privacidad', footer_delete: 'Eliminar Cuenta', footer_terms: 'Términos de Uso', footer_copy: '© 2026 StudyCap. Elevando tu productividad al máximo.'
       },
       'zh': {
         name: '简体中文', flag: '🇨🇳', dir: 'ltr',
         nav_about: '关于', nav_features: '主要功能', nav_support: '技术支持',
         hero_title: '更智能地<br>开启学习之旅。',
         hero_subtitle: '整理课堂笔记，借助人工智能解答疑惑，掌握番茄工作法。一站式高效学习空间。',
-        btn_google_play: 'Google Play (内测版)', btn_app_store: 'App Store (即将推出)', btn_windows: 'Windows (即将推出)',
+        btn_google_play: 'Google Play (内测版)', btn_app_store: 'App Store (即将推出)', btn_windows: 'Windows (内测版)',
         features_title: '核心功能', features_subtitle: '助您达成学业目标所需的一切工具',
         feat1_title: 'Mari 人工智能', feat1_desc: '内置 AI 学习助手随时随地为您即时解答各类学术疑问。',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: '应用内置专属浏览器，无需离开专注学习环境即可查阅文献、视频课程与网页资料。',
         feat_flashcards_title: '抽认卡 (Flashcards)', feat_flashcards_desc: '创建问答卡片以复习课业、牢记概念并进行高效生动的互动记忆。',
         feat2_title: '模拟真题与练习', feat2_desc: '在应用内直接查看历年考卷和习题，随时巩固复习核心知识点。',
         feat3_title: '智能学习计划', feat3_desc: '科学规划科目与学习日程，轻松打造井井有条的学习习惯。',
@@ -1077,9 +1082,10 @@
         nav_about: 'हमारे बारे में', nav_features: 'सुविधाएं', nav_support: 'सहायता',
         hero_title: 'स्मार्ट तरीके से<br>पढ़ाई करें।',
         hero_subtitle: 'अपने नोट्स व्यवस्थित करें, आर्टिफिशियल इंटेलिजेंस का उपयोग करें और पोमोडोरो तकनीक अपनाएं। सब कुछ एक ही जगह।',
-        btn_google_play: 'Google Play (परीक्षण में)', btn_app_store: 'App Store (जल्द आ रहा है)', btn_windows: 'Windows (जल्द आ रहा है)',
+        btn_google_play: 'Google Play (परीक्षण में)', btn_app_store: 'App Store (जल्द आ रहा है)', btn_windows: 'Windows (परीक्षण में)',
         features_title: 'मुख्य विशेषताएं', features_subtitle: 'अपने शैक्षणिक लक्ष्यों को प्राप्त करने के लिए आवश्यक सब कुछ',
         feat1_title: 'Mari AI', feat1_desc: 'StudyCap में शामिल AI की मदद से अपनी शैक्षणिक शंकाओं का तुरंत समाधान पाएं।',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'अपने फ़ोकस वातावरण को छोड़े बिना लेख, वीडियो लेक्चर और वेब संदर्भ खोजने के लिए ऐप के अंदर इन-बिल्ट ब्राउज़र।',
         feat_flashcards_title: 'फ्लैशकार्ड्स (Flashcards)', feat_flashcards_desc: 'अवधारणाओं को याद रखने और त्वरित रिवीजन के लिए प्रश्न-उत्तर फ्लैशकार्ड बनाएं।',
         feat2_title: 'परीक्षाएं और अभ्यास प्रश्न', feat2_desc: 'ऐप में सीधे मॉक टेस्ट हल करें, रिवीजन करें और परीक्षा पैटर्न से अच्छी तरह परिचित हों।',
         feat3_title: 'अध्ययन समय सारणी', feat3_desc: 'अपनी दिनचर्या को सुव्यवस्थित रखने के लिए विषयों और अध्ययन सत्रों की योजना बनाएं।',
@@ -1097,9 +1103,10 @@
         nav_about: 'Tentang', nav_features: 'Fitur', nav_support: 'Dukungan',
         hero_title: 'Belajar secara<br>cerdas.',
         hero_subtitle: 'Atur catatan, gunakan Kecerdasan Buatan, dan kuasai metode Pomodoro. Semua dalam satu aplikasi.',
-        btn_google_play: 'Google Play (Uji Tertutup)', btn_app_store: 'App Store (Segera Hadir)', btn_windows: 'Windows (Segera Hadir)',
+        btn_google_play: 'Google Play (Uji Tertutup)', btn_app_store: 'App Store (Segera Hadir)', btn_windows: 'Windows (Uji Tertutup)',
         features_title: 'Fitur Utama', features_subtitle: 'Semua yang Anda butuhkan untuk meraih tujuan akademis',
         feat1_title: 'Mari AI', feat1_desc: 'Selesaikan pertanyaan akademis secara instan dengan kecerdasan buatan terintegrasi.',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'Peramban bawaan di dalam aplikasi untuk mencari artikel, video pembelajaran, dan referensi web tanpa keluar dari mode fokus Anda.',
         feat_flashcards_title: 'Flashcard', feat_flashcards_desc: 'Buat kartu tanya-jawab untuk mengulang materi pelajaran, menghafal konsep, dan memperkuat ingatan secara interaktif.',
         feat2_title: 'Ujian & Latihan Soal', feat2_desc: 'Akses ujian langsung di aplikasi dan jawab soal untuk mengulang materi pelajaran.',
         feat3_title: 'Jadwal Belajar', feat3_desc: 'Rencanakan mata pelajaran dan sesi belajar harian demi rutinitas yang teratur.',
@@ -1117,9 +1124,10 @@
         nav_about: 'حول التطبيق', nav_features: 'المميزات', nav_support: 'الدعم',
         hero_title: 'ادرس بذكاء<br>وليس بجهد أكبر.',
         hero_subtitle: 'نظّم ملاحظاتك، واستعن بالذكاء الاصطناعي، وأتقن تقنية بومودورو. كل ذلك في مكان واحد.',
-        btn_google_play: 'Google Play (تجريبي)', btn_app_store: 'App Store (قريباً)', btn_windows: 'Windows (قريباً)',
+        btn_google_play: 'Google Play (تجريبي)', btn_app_store: 'App Store (قريباً)', btn_windows: 'Windows (تجريبي)',
         features_title: 'الميزات الرئيسية', features_subtitle: 'كل ما تحتاجه لتحقيق أهدافك الأكاديمية بنجاح',
         feat1_title: 'Mari AI', feat1_desc: 'أجب على الأسئلة والاستفسارات الدراسية فوراً عبر مساعد الذكاء الاصطناعي.',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'متصفح مدمج داخل التطبيق للبحث عن المقالات والدروس المرئية والمراجع على الويب دون مغادرة بيئة تركيزك.',
         feat_flashcards_title: 'البطاقات التعليمية (Flashcards)', feat_flashcards_desc: 'أنشئ بطاقات أسئلة وأجوبة لمراجعة الدروس وحفظ المفاهيم وترسيخ التعلم بطريقة تفاعلية وعملية.',
         feat2_title: 'الامتحانات والأسئلة', feat2_desc: 'تدرّب على نماذج الامتحانات والأسئلة لتثبيت المفاهيم والاستعداد التام.',
         feat3_title: 'جدول الدراسة', feat3_desc: 'نظّم المواد وجلسات المذاكرة بمرونة على مدار الأسبوع لتحقيق أفضل النتائج.',
@@ -1137,9 +1145,10 @@
         nav_about: 'সম্পর্কে', nav_features: 'বৈশিষ্ট্যসমূহ', nav_support: 'সাপোর্ট',
         hero_title: 'স্মার্ট উপায়ে<br>পড়াশোনা করুন।',
         hero_subtitle: 'নোট সাজিয়ে রাখুন, কৃত্রিম বুদ্ধিমত্তা ব্যবহার করুন এবং পোমোডোরো পদ্ধতিতে মনোনিবেশ করুন। সবকিছু এক সাথে।',
-        btn_google_play: 'Google Play (পরীক্ষামূলক)', btn_app_store: 'App Store (শীঘ্রই আসছে)', btn_windows: 'Windows (শীঘ্রই আসছে)',
+        btn_google_play: 'Google Play (পরীক্ষামূলক)', btn_app_store: 'App Store (শীঘ্রই আসছে)', btn_windows: 'Windows (পরীক্ষামূলক)',
         features_title: 'প্রধান বৈশিষ্ট্যসমূহ', features_subtitle: 'আপনার একাডেমিক লক্ষ্য অর্জনে যা কিছু প্রয়োজন',
         feat1_title: 'Mari AI', feat1_desc: 'অ্যাপে যুক্ত এআই সহকারীর সাহায্যে তাৎক্ষণিকভাবে আপনার পড়াশোনার প্রশ্নগুলোর সমাধান পান।',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'আপনার মনোযোগের পরিবেশ না ছেড়েই প্রবন্ধ, ভিডিও ক্লাস ও অনলাইন তথ্য অনুসন্ধানের জন্য অ্যাপের ভেতরেই বিল্ট-ইন ব্রাউজার।',
         feat_flashcards_title: 'ফ্ল্যাশকার্ড (Flashcards)', feat_flashcards_desc: 'পড়া রিভিশন ও সহজে সূত্র মনে রাখতে প্রশ্ন-উত্তরের আকর্ষণীয় ফ্ল্যাশকার্ড তৈরি করুন।',
         feat2_title: 'পরীক্ষা ও নমুনা প্রশ্ন', feat2_desc: 'অ্যাপের ভেতর প্রশ্ন অনুশীলন করুন, রিভিশন দিন এবং পরীক্ষার প্রস্তুতির সাথে পরিচিত হোন।',
         feat3_title: 'পড়ার রুটিন', feat3_desc: 'নিয়মিত পড়ার অভ্যাস তৈরি করতে বিষয় ও অধ্যয়নের সময়সূচি সুন্দরভাবে সাজিয়ে নিন।',
@@ -1157,9 +1166,10 @@
         nav_about: 'تعارف', nav_features: 'خصوصیات', nav_support: 'مدد',
         hero_title: 'ہوشمندی سے<br>پڑھائی کریں۔',
         hero_subtitle: 'اپنے نوٹس ترتیب دیں، مصنوعی ذہانت کا استعمال کریں اور پومودورو تکنیک اپنائیں۔ سب کچھ ایک جگہ۔',
-        btn_google_play: 'Google Play (ٹیسٹنگ میں)', btn_app_store: 'App Store (جلد آرہا ہے)', btn_windows: 'Windows (جلد آرہا ہے)',
+        btn_google_play: 'Google Play (ٹیسٹنگ میں)', btn_app_store: 'App Store (جلد آرہا ہے)', btn_windows: 'Windows (ٹیسٹنگ میں)',
         features_title: 'اہم خصوصیات', features_subtitle: 'آپ کے تعلیمی اہداف کی تکمیل کے لیے تمام ضروری ٹولز',
         feat1_title: 'Mari AI', feat1_desc: 'ایپ میں شامل مصنوعی ذہانت کے ذریعے تعلیمی سوالات کے فوری جوابات حاصل کریں۔',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'اپنے توجہ کے ماحول سے باہر نکلے بغیر مضامین، ویڈیو لیکچرز اور آن لائن حوالہ جات تلاش کرنے کے لیے ایپ کے اندر بلٹ ان براؤزر۔',
         feat_flashcards_title: 'فلیش کارڈز (Flashcards)', feat_flashcards_desc: 'اسباق کے اعادے اور تصورات یاد رکھنے کے لیے سوال و جواب پر مبنی فلیش کارڈز بنائیں۔',
         feat2_title: 'امتحانات اور پریکٹس', feat2_desc: 'ایپ کے اندر سوالات حل کریں، اسباق کا اعادہ کریں اور امتحانی پیٹرن سمجھیں۔',
         feat3_title: 'اسٹڈی شیڈول', feat3_desc: 'منظم روٹین بنانے کے لیے مضامین اور پڑھائی کے اوقات کی باقاعدہ منصوبہ بندی کریں۔',
@@ -1177,9 +1187,10 @@
         nav_about: '概要', nav_features: '機能', nav_support: 'サポート',
         hero_title: 'もっとスマートに<br>学習しよう。',
         hero_subtitle: 'ノートを整理し、AIを活用し、ポモドーロ法をマスター。学習に必要なすべてがここに。',
-        btn_google_play: 'Google Play (クローズドテスト)', btn_app_store: 'App Store (近日公開)', btn_windows: 'Windows (近日公開)',
+        btn_google_play: 'Google Play (クローズドテスト)', btn_app_store: 'App Store (近日公開)', btn_windows: 'Windows (クローズドテスト)',
         features_title: '主な機能', features_subtitle: '学業の目標を達成するための最適な学習ツール',
         feat1_title: 'Mari AI', feat1_desc: 'StudyCap搭載のAIアシスタントが、勉強の疑問にいつでも即座に回答します。',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'アプリ内内蔵ブラウザにより、集中環境を離れることなく論文、動画講義、Web資料をスムーズに検索できます。',
         feat_flashcards_title: '単語カード (Flashcards)', feat_flashcards_desc: '一問一答カードを作成して、重要用語の暗記や復習をインタラクティブかつ効率的に行えます。',
         feat2_title: '過去問と演習問題', feat2_desc: 'アプリ内で試験問題に取り組み、復習を行いながら出題形式に慣れることができます。',
         feat3_title: '学習スケジュール', feat3_desc: '科目や日々の勉強時間を計画し、メリハリのある学習習慣を構築できます。',
@@ -1197,9 +1208,10 @@
         nav_about: '소개', nav_features: '기능', nav_support: '지원',
         hero_title: '더 똑똑하게<br>공부하세요.',
         hero_subtitle: '노트를 정리하고, AI를 활용하며, 뽀모도로 기법으로 집중하세요. 모든 것이 하나의 앱에.',
-        btn_google_play: 'Google Play (테스트 중)', btn_app_store: 'App Store (출시 예정)', btn_windows: 'Windows (출시 예정)',
+        btn_google_play: 'Google Play (테스트 중)', btn_app_store: 'App Store (출시 예정)', btn_windows: 'Windows (테스트 중)',
         features_title: '주요 기능', features_subtitle: '학업 목표 달성을 위해 필요한 모든 도구',
         feat1_title: 'Mari AI', feat1_desc: 'StudyCap에 내장된 AI를 통해 학습 중 생기는 궁금증을 즉시 해결하세요.',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: '앱 내 내장 브라우저를 통해 집중 환경을 벗어나지 않고 논문, 인터넷 강의, 웹 자료를 바로 검색하세요.',
         feat_flashcards_title: '플래시카드 (Flashcards)', feat_flashcards_desc: '핵심 개념 암기와 복습을 위해 질문과 답변 카드를 만들고 인터랙티브하게 학습하세요.',
         feat2_title: '시험 및 기출 문제', feat2_desc: '앱 내에서 문제를 풀고 복습하며 시험 유형을 완벽하게 대비할 수 있습니다.',
         feat3_title: '학습 플래너', feat3_desc: '과목과 일일 학습 세션을 계획하여 체계적인 공부 습관을 만드세요.',
@@ -1217,9 +1229,10 @@
         nav_about: 'Über uns', nav_features: 'Funktionen', nav_support: 'Support',
         hero_title: 'Lerne smarter,<br>nicht härter.',
         hero_subtitle: 'Organisiere deine Notizen, nutze Künstliche Intelligenz und meistere die Pomodoro-Methode. Alles an einem Ort.',
-        btn_google_play: 'Google Play (Geschlossener Test)', btn_app_store: 'App Store (Demnächst)', btn_windows: 'Windows (Demnächst)',
+        btn_google_play: 'Google Play (Geschlossener Test)', btn_app_store: 'App Store (Demnächst)', btn_windows: 'Windows (Geschlossener Test)',
         features_title: 'Hauptfunktionen', features_subtitle: 'Alles, was du brauchst, um deine akademischen Ziele zu erreichen',
         feat1_title: 'Mari KI', feat1_desc: 'Kläre akademische Fragen blitzschnell mit unserer integrierten KI in StudyCap.',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'Integrierter In-App-Browser, um Artikel, Videokurse und Web-Referenzen zu recherchieren, ohne deine Fokus-Umgebung zu verlassen.',
         feat_flashcards_title: 'Flashcards', feat_flashcards_desc: 'Erstelle Frage-Antwort-Karten, um Lerninhalte zu wiederholen, Begriffe einzuprägen und interaktiv zu vertiefen.',
         feat2_title: 'Prüfungen & Übungsfragen', feat2_desc: 'Bearbeite Prüfungen in der App und vertiefe Unterrichtsinhalte praxisnah.',
         feat3_title: 'Studienplan', feat3_desc: 'Plane Fächer, Aufgaben und Lerneinheiten für eine strukturierte Routine.',
@@ -1237,9 +1250,10 @@
         nav_about: 'À propos', nav_features: 'Fonctionnalités', nav_support: 'Support',
         hero_title: 'Étudiez de façon<br>intelligente.',
         hero_subtitle: 'Organisez vos notes, utilisez l\'Intelligence Artificielle et maîtrisez la méthode Pomodoro. Le tout en un seul endroit.',
-        btn_google_play: 'Google Play (Test fermé)', btn_app_store: 'App Store (Bientôt disponible)', btn_windows: 'Windows (Bientôt disponible)',
+        btn_google_play: 'Google Play (Test fermé)', btn_app_store: 'App Store (Bientôt disponible)', btn_windows: 'Windows (Test fermé)',
         features_title: 'Fonctionnalités Clés', features_subtitle: 'Tout ce dont vous avez besoin pour atteindre vos objectifs d\'études',
         feat1_title: 'Mari IA', feat1_desc: 'Posez vos questions scolaires et obtenez des réponses instantanées grâce à notre IA.',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'Navigateur intégré directement dans l\'application pour rechercher des articles, des cours vidéo et des références web sans quitter votre espace de concentration.',
         feat_flashcards_title: 'Flashcards', feat_flashcards_desc: 'Créez des fiches de questions-réponses pour réviser vos cours, mémoriser des concepts et renforcer votre apprentissage.',
         feat2_title: 'Examens & Questions', feat2_desc: 'Accédez aux examens au sein de l\'application pour vous entraîner et réviser sereinement.',
         feat3_title: 'Emploi du temps d\'études', feat3_desc: 'Planifiez vos matières et sessions de travail pour une organisation quotidienne optimale.',
@@ -1257,9 +1271,10 @@
         nav_about: 'Chi siamo', nav_features: 'Funzionalità', nav_support: 'Supporto',
         hero_title: 'Studia in modo<br>intelligente.',
         hero_subtitle: 'Organizza i tuoi appunti, sfrutta l\'Intelligenza Artificiale e padroneggia il metodo Pomodoro. Tutto in un unico posto.',
-        btn_google_play: 'Google Play (Test chiuso)', btn_app_store: 'App Store (In arrivo)', btn_windows: 'Windows (In arrivo)',
+        btn_google_play: 'Google Play (Test chiuso)', btn_app_store: 'App Store (In arrivo)', btn_windows: 'Windows (Test chiuso)',
         features_title: 'Funzionalità Principali', features_subtitle: 'Tutto ciò di cui hai bisogno per raggiungere i tuoi traguardi accademici',
         feat1_title: 'Mari IA', feat1_desc: 'Risolvi dubbi accademici istantaneamente grazie alla nostra IA integrata in StudyCap.',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'Browser integrato direttamente nell\'app per cercare articoli, videolezioni e fonti online senza uscire dal tuo ambiente di studio.',
         feat_flashcards_title: 'Flashcards', feat_flashcards_desc: 'Crea schede domanda-risposta per ripassare contenuti, memorizzare nozioni e rafforzare l\'apprendimento in modo interattivo.',
         feat2_title: 'Esami e Domande', feat2_desc: 'Accedi alle prove d\'esame nell\'app e rispondi alle domande per esercitarti e ripassare.',
         feat3_title: 'Piano di studio', feat3_desc: 'Pianifica materie, scadenze e sessioni di studio per una routine perfettamente organizzata.',
@@ -1277,9 +1292,10 @@
         nav_about: 'О приложении', nav_features: 'Возможности', nav_support: 'Поддержка',
         hero_title: 'Учитесь с умом,<br>а не силой.',
         hero_subtitle: 'Организуйте конспекты, используйте искусственный интеллект и метод Pomodoro. Всё в одном месте.',
-        btn_google_play: 'Google Play (Тестирование)', btn_app_store: 'App Store (Скоро)', btn_windows: 'Windows (Скоро)',
+        btn_google_play: 'Google Play (Тестирование)', btn_app_store: 'App Store (Скоро)', btn_windows: 'Windows (Тестирование)',
         features_title: 'Ключевые функции', features_subtitle: 'Все необходимые инструменты для достижения академических целей',
         feat1_title: 'Mari AI', feat1_desc: 'Мгновенно находите ответы на учебные вопросы с помощью встроенного в StudyCap ИИ.',
+        feat_webstudy_title: 'Web Study', feat_webstudy_desc: 'Встроенный прямо в приложение браузер для поиска статей, видеоуроков и справочных материалов в сети, не покидая пространства для концентрации.',
         feat_flashcards_title: 'Флеш-карточки (Flashcards)', feat_flashcards_desc: 'Создавайте карточки с вопросами и ответами для повторения материала, легкого запоминания и активного обучения.',
         feat2_title: 'Тесты и экзаменационные вопросы', feat2_desc: 'Решайте экзаменационные задания прямо в приложении для повторения и практики.',
         feat3_title: 'Расписание занятий', feat3_desc: 'Планируйте предметы и учебные часы для поддержания идеального распорядка дня.',
