@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#080313">
   <meta name="description" content="Organize seus estudos com o StudyCap: o melhor app de estudos com Mari IA, flashcards, simulados ENEM, cronograma, notas, agenda, Web Study e método Pomodoro em um só app. Baixe agora!">
   <meta name="keywords" content="app de estudo, aplicativo de estudos, app para estudar, StudyCap, Study Cap, studycap app, organização de estudos, pomodoro, mari ia, flashcards, simulados enem, cronograma de estudos, web study">
+  <link rel="canonical" href="https://studycap.app/">
+  <meta property="og:locale" content="pt_BR">
    
   <link rel="icon" href="Nova.png" type="image/png">
   <link rel="apple-touch-icon" href="Nova.png">
@@ -285,14 +287,14 @@
       gap: 10px;
       width: 100%;
       padding: 8px 12px;
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       border-radius: 10px;
       cursor: pointer;
       text-align: left;
       color: var(--text-main);
       font-size: 0.86rem;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .lang-option-item:hover { background: rgba(124, 58, 237, 0.25); color: #ffffff; }
@@ -355,6 +357,7 @@
       margin-bottom: 24px;
       background: linear-gradient(135deg, #ffffff 35%, #d8b4fe 70%, #bef264 100%);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
@@ -474,6 +477,17 @@
       position: absolute;
       top: 6px; left: 50%;
       transform: translateX(-50%);
+      animation: wheelScroll 1.8s ease-in-out infinite;
+    }
+
+    @keyframes wheelScroll {
+      0% { opacity: 1; transform: translate(-50%, 0); }
+      70% { opacity: 0.2; transform: translate(-50%, 10px); }
+      100% { opacity: 0; transform: translate(-50%, 12px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wheel { animation: none; }
     }
 
     /* SEÇÃO DE RECURSOS */
@@ -537,6 +551,7 @@
       margin-bottom: 12px;
       background: linear-gradient(135deg, #ffffff 40%, #d9f99d 100%);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
@@ -671,7 +686,6 @@
     @media (max-width: 768px) {
       .wave-bottom { right: -300px; }
       .wave-top { left: -100px; }
-      .features { margin-bottom: 70px; }
       .support-section { margin-bottom: 70px; }
     }
 
@@ -771,16 +785,16 @@
 <body>
 
   <!-- FUNDO ULTRA-OTIMIZADO -->
-  <div class="background">
+  <div class="background" aria-hidden="true">
     <div class="wave-top"></div>
     <div class="wave-bottom"></div>
   </div>
 
   <div class="container">     
     <header>
-      <nav>
+      <nav aria-label="Navegação principal">
         <div class="logo-area">
-          <img src="Nova.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+          <img src="Nova.png" alt="Logo StudyCap" class="logo-img" onerror="this.style.display='none'">
           StudyCap
         </div>
 
@@ -808,14 +822,15 @@
               <div class="lang-dropdown-menu" id="langDropdownMenu" role="menu"></div>
             </div>
 
-            <button class="mobile-menu-btn" id="menuToggle" aria-label="Abrir Menu">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            <button class="mobile-menu-btn" id="menuToggle" type="button" aria-label="Abrir Menu" aria-expanded="false">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
             </button>
           </div>
         </div>
       </nav>
     </header>
 
+    <main>
     <section class="hero">
       <div class="hero-content">
         <h1 data-i18n="hero_title">Estude de forma<br>inteligente.</h1>
@@ -832,7 +847,7 @@
             <span data-i18n="btn_app_store">App Store (Em Breve)</span>
           </a>
 
-          <a class="btn-store">
+          <a class="btn-store coming-soon" aria-disabled="true">
             <img src="windows.png" alt="Windows" class="store-icon" onerror="this.style.display='none'">
             <span data-i18n="btn_windows">Windows (Em Teste fechado)</span>
           </a>
@@ -846,7 +861,7 @@
         </div>
       </div>
 
-      <div class="scroll-indicator" id="scrollInd">
+      <div class="scroll-indicator" id="scrollInd" aria-hidden="true">
         <div class="mouse"><div class="wheel"></div></div>
       </div>
     </section>
@@ -862,6 +877,16 @@
       </div>
 
       <div class="features">
+        <div class="card card-featured">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="feat1_title">Mari IA</h3>
+          <p data-i18n="feat1_desc">Tire dúvidas acadêmicas instantaneamente com nossa inteligência artificial integrada ao StudyCap.</p>
+        </div>
+
         <div class="card card-featured">
           <div class="card-icon">
             <svg viewBox="0 0 24 24">
@@ -962,6 +987,7 @@
       <p style="color: var(--text-muted); max-width: 540px; margin: 0 auto; line-height: 1.6;" data-i18n="support_subtitle">Estamos em constante evolução para oferecer o melhor para seus estudos.</p>
       <a href="mailto:suporte.studycap@gmail.com" class="btn-primary" onclick="openSupportEmail(event)" data-i18n="btn_support">Falar com Suporte</a>
     </section>
+    </main>
 
     <footer>
       <div class="footer-links">
@@ -969,9 +995,8 @@
         <a href="#features" data-i18n="footer_features">Funcionalidades</a>
         <a href="./privacidade/" data-i18n="footer_privacy">Privacidade</a>
         <a href="./deletar-conta/" data-i18n="footer_delete">Exclusão de Conta</a>
-        <a href="#" data-i18n="footer_terms">Termos de Uso</a>
       </div>
-      <p style="color: #475569; font-size: 0.85rem;" data-i18n="footer_copy">© 2026 StudyCap. Elevando sua produtividade ao máximo.</p>
+      <p style="color: #94a3b8; font-size: 0.85rem;" data-i18n="footer_copy">© 2026 StudyCap. Elevando sua produtividade ao máximo.</p>
     </footer>
   </div>
 
@@ -1053,7 +1078,7 @@
         name: 'Español', flag: '🇪🇸', dir: 'ltr',
         nav_about: 'Acerca de', nav_features: 'Funciones', nav_support: 'Soporte',
         hero_title: 'Estudia de forma<br>inteligente.',
-        hero_subtitle: 'Organiza tus notas, usa Inteligencia Artificial e domina el método Pomodoro. Todo en un solo lugar.',
+        hero_subtitle: 'Organiza tus notas, usa Inteligencia Artificial y domina el método Pomodoro. Todo en un solo lugar.',
         btn_google_play: 'Google Play (Prueba cerrada)', btn_app_store: 'App Store (Próximamente)', btn_windows: 'Windows (Prueba cerrada)',
         features_title: 'Funciones Principales', features_subtitle: 'Todo lo que necesitas para alcanzar tus metas académicas',
         feat1_title: 'Mari IA', feat1_desc: 'Resuelve dudas al instante con nuestra inteligencia artificial integrada en StudyCap.',
@@ -1387,7 +1412,7 @@
       if (!menu || !wrapper || !btn) return;
 
       menu.innerHTML = availableLanguages.map(item => `
-        <button type="button" class="lang-option-item ${item.code === currentSelectedLang ? 'active' : ''}" data-code="${item.code}">
+        <button type="button" role="menuitem" class="lang-option-item ${item.code === currentSelectedLang ? 'active' : ''}" data-code="${item.code}">
           <span class="lang-flag">${item.flag}</span>
           <span>${item.name}</span>
           <span class="lang-native">${item.native}</span>
@@ -1398,6 +1423,7 @@
         e.stopPropagation();
         if (navLinks && navLinks.classList.contains('active')) {
           navLinks.classList.remove('active');
+          document.getElementById('menuToggle')?.setAttribute('aria-expanded', 'false');
         }
         const isOpen = wrapper.classList.toggle('open');
         btn.setAttribute('aria-expanded', isOpen);
@@ -1462,18 +1488,35 @@
           wrapper.classList.remove('open');
           document.getElementById('langDropdownBtn')?.setAttribute('aria-expanded', 'false');
         }
-        navLinks.classList.toggle('active');
+        const isOpen = navLinks.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', isOpen);
       });
 
       document.querySelectorAll('.nav-links a').forEach(link => {
         link.addEventListener('click', () => {
           navLinks.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
         });
       });
 
       document.addEventListener('click', (e) => {
         if (navLinks.classList.contains('active') && !navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
           navLinks.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (navLinks.classList.contains('active')) {
+            navLinks.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          }
+          const wrapper = document.getElementById('langSelectorWrapper');
+          if (wrapper && wrapper.classList.contains('open')) {
+            wrapper.classList.remove('open');
+            document.getElementById('langDropdownBtn')?.setAttribute('aria-expanded', 'false');
+          }
         }
       });
     }
