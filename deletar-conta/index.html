@@ -748,8 +748,19 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
+    window.__studycapEnableAnalytics = () => {
+      if (!window.__studycapAnalytics) {
+        window.__studycapAnalytics = getAnalytics(app);
+      }
+    };
+    try {
+      if (localStorage.getItem('studycap_cookie_consent') === 'accepted') {
+        window.__studycapEnableAnalytics();
+      }
+    } catch {}
   </script>
+  <link rel="stylesheet" href="../assets/capy-cookie.css">
+  <script src="../assets/capy-cookie.js" defer></script>
 </head>
 
 <body>

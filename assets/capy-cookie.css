@@ -1,0 +1,221 @@
+/* StudyCap LGPD Cookie Consent Toast (Capybara Munching Cookie) */
+.capy-cookie-toast {
+  position: fixed;
+  top: auto;
+  left: auto;
+  right: 20px;
+  bottom: 20px;
+  height: auto;
+  max-height: none;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 450px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: rgba(18, 10, 36, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(192, 132, 252, 0.28);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  color: #f4effa;
+  font-family: inherit;
+  animation: capyCookieSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.capy-cookie-toast[data-closing="true"] {
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@keyframes capyCookieSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.capy-cookie-art {
+  position: relative;
+  flex-shrink: 0;
+  width: 116px;
+  height: 116px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.capy-cookie-sprite {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 600% 100%;
+  background-position: 0% 0%;
+  animation: capyEatSheet 1.5s steps(6, end) infinite;
+}
+
+@keyframes capyEatSheet {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 120% 0%;
+  }
+}
+
+.capy-cookie-crumbs {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 30px;
+  height: 24px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.capy-cookie-crumbs i {
+  position: absolute;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e8b060;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  animation: capyCrumbFall 1.8s ease-in infinite;
+}
+
+.capy-cookie-crumbs i:nth-child(1) {
+  left: 4px;
+  animation-delay: 0s;
+}
+
+.capy-cookie-crumbs i:nth-child(2) {
+  left: 14px;
+  background: #c9863a;
+  animation-delay: 0.6s;
+}
+
+.capy-cookie-crumbs i:nth-child(3) {
+  left: 22px;
+  animation-delay: 1.2s;
+}
+
+@keyframes capyCrumbFall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.5);
+  }
+}
+
+.capy-cookie-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.capy-cookie-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+}
+
+.capy-cookie-text {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(236, 228, 250, 0.8);
+}
+
+.capy-cookie-text a {
+  color: #bef264;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.capy-cookie-text a:hover {
+  color: #d9f99d;
+}
+
+.capy-cookie-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.capy-cookie-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.capy-cookie-btn:active {
+  transform: scale(0.97);
+}
+
+.capy-cookie-btn--accept {
+  background: linear-gradient(135deg, #c084fc 0%, #bef264 100%);
+  color: #140b29;
+}
+
+.capy-cookie-btn--accept:hover {
+  opacity: 0.92;
+}
+
+.capy-cookie-btn--decline {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(244, 239, 250, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.capy-cookie-btn--decline:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 540px) {
+  .capy-cookie-toast {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+    padding: 14px;
+  }
+
+  .capy-cookie-art {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capy-cookie-toast,
+  .capy-cookie-sprite,
+  .capy-cookie-crumbs i {
+    animation: none !important;
+  }
+}
