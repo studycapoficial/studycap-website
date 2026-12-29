@@ -80,6 +80,18 @@
     document.body.appendChild(toast);
   }
 
+  // Proteção básica contra arraste e clique direito direto em imagens
+  document.addEventListener('dragstart', (e) => {
+    if (e.target && e.target.tagName === 'IMG') {
+      e.preventDefault();
+    }
+  });
+  document.addEventListener('contextmenu', (e) => {
+    if (e.target && e.target.tagName === 'IMG') {
+      e.preventDefault();
+    }
+  });
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mountBanner, { once: true });
   } else {

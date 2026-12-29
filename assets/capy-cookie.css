@@ -219,3 +219,9 @@
     animation: none !important;
   }
 }
+
+/* Proteção básica contra arraste/cópia casual de imagens */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}

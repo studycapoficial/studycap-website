@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://placehold.co https://www.google-analytics.com; connect-src 'self' https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>StudyCap - App de Estudos com IA, Flashcards e Simulados</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080313">
@@ -446,7 +448,7 @@
       max-width: 220px;
       height: auto;
       z-index: 2;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9);
+      filter: drop-shadow(0 15px 28px rgba(0, 0, 0, 0.85));
       display: block;
     }
 
