@@ -1,0 +1,107 @@
+/* StudyCap Capybara Interactive Playground */
+.capy-scene-region {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  --capy-size: 148px;
+  --capy-floor-offset: 14px;
+}
+
+@media (max-width: 768px) {
+  .capy-scene-region {
+    --capy-size: 110px;
+    --capy-floor-offset: 10px;
+  }
+}
+
+.capy-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.capy-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--capy-size) * 0.54);
+  height: calc(var(--capy-size) * 0.1);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.15) 70%, transparent 100%);
+  border-radius: 50%;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.capy-sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--capy-size);
+  height: var(--capy-size);
+  background-image: url('./capy-pose.webp');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: auto;
+  transform-origin: center center;
+  will-change: transform, background-position;
+  pointer-events: none;
+}
+
+.capy-layer[data-live="true"] .capy-sprite {
+  background-image: url('./capy-atlas.webp');
+}
+
+.capy-hitbox {
+  position: absolute;
+  left: 16%;
+  top: 14%;
+  width: 68%;
+  height: 82%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-capy-carrying="true"],
+html[data-capy-carrying="true"] * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capy-sprite {
+    transition: none !important;
+  }
+}
+
+/* Corações flutuantes de carinho */
+.capy-heart-particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  user-select: none;
+  font-size: 16px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  animation: capyHeartFloat 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  z-index: 7;
+}
+
+@keyframes capyHeartFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.5);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx, 0px) * 0.25), -14px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), -74px) scale(0.85);
+  }
+}

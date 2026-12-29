@@ -945,6 +945,9 @@
     const app = initializeApp(firebaseConfig);
     const analytics = getAnalytics(app);
   </script>
+  <link rel="preload" as="image" href="assets/capy-atlas.webp" fetchpriority="low">
+  <link rel="stylesheet" href="assets/capy-playground.css">
+  <script src="assets/capy-playground.js" defer></script>
 </head>
 <body>
 
@@ -1027,6 +1030,15 @@
 
       <div class="scroll-indicator" id="scrollInd" aria-hidden="true">
         <div class="mouse"><div class="wheel"></div></div>
+      </div>
+
+      <div class="capy-scene-region" aria-hidden="true">
+        <div class="capy-layer">
+          <div class="capy-shadow"></div>
+          <div class="capy-sprite">
+            <div class="capy-hitbox"></div>
+          </div>
+        </div>
       </div>
     </section>
 
