@@ -1127,7 +1127,7 @@
             <span data-i18n="btn_app_store">App Store (Em Breve)</span>
           </a>
 
-          <a href="https://github.com/studycapoficial/studycap-website/releases/download/v2.11.82/StudyCap_instalador_2.11.82.exe" class="btn-store" onclick="openWindowsModal(event)" rel="noopener noreferrer">
+          <a id="btnWindowsHero" href="https://github.com/studycapoficial/studycap-website/releases/latest" class="btn-store" onclick="openWindowsModal(event)" rel="noopener noreferrer">
             <img src="windows.png" alt="Windows" class="store-icon" onerror="this.style.display='none'">
             <span data-i18n="btn_windows">Windows (Beta)</span>
           </a>
@@ -1338,15 +1338,83 @@
       </div>
       <p class="modal-support-note" data-i18n="win_modal_support_note">Qualquer dúvida ou problema, você pode entrar em contato com o nosso suporte.</p>
       <div class="modal-actions">
-        <a href="https://github.com/studycapoficial/studycap-website/releases/download/v2.11.82/StudyCap_instalador_2.11.82.exe" class="modal-btn-download" download rel="noopener noreferrer" onclick="closeWindowsModal()" data-i18n="win_modal_download">Baixar Instalador (.exe)</a>
+        <a id="btnWindowsModalDownload" href="https://github.com/studycapoficial/studycap-website/releases/download/v2.11.82/StudyCap_instalador_2.11.82.exe" class="modal-btn-download" download onclick="handleWindowsDownload(event)">
+          <span data-i18n="win_modal_download">Baixar Instalador (.exe)</span>
+          <span id="winVersionTag" style="opacity: 0.85; font-weight: 500; font-size: 0.85rem;"></span>
+        </a>
         <a href="mailto:suporte.studycap@gmail.com" class="modal-btn-support" onclick="openSupportEmail(event)" data-i18n="win_modal_support">Falar com Suporte</a>
       </div>
     </div>
   </div>
 
   <script>
+    const GITHUB_RELEASES_API = 'https://api.github.com/repos/studycapoficial/studycap-website/releases?per_page=5';
+    const FALLBACK_WINDOWS_URL = 'https://github.com/studycapoficial/studycap-website/releases/download/v2.11.82/StudyCap_instalador_2.11.82.exe';
+    let latestExeUrl = null;
+    let latestReleasePromise = null;
+
+    async function loadLatestWindowsRelease() {
+      if (latestExeUrl) return latestExeUrl;
+      if (latestReleasePromise) return latestReleasePromise;
+
+      latestReleasePromise = (async () => {
+        try {
+          const res = await fetch(GITHUB_RELEASES_API, {
+            headers: { 'Accept': 'application/vnd.github+json' },
+            cache: 'no-store'
+          });
+          if (!res.ok) return null;
+          const releases = await res.json();
+          if (!Array.isArray(releases)) return null;
+
+          for (const release of releases) {
+            if (release.draft || !Array.isArray(release.assets)) continue;
+            const exeAsset = release.assets.find(a => /\.(exe|msi|zip)$/i.test(a.name));
+            if (exeAsset && exeAsset.browser_download_url) {
+              latestExeUrl = exeAsset.browser_download_url;
+              const heroBtn = document.getElementById('btnWindowsHero');
+              const modalBtn = document.getElementById('btnWindowsModalDownload');
+              const versionTag = document.getElementById('winVersionTag');
+
+              if (heroBtn) heroBtn.href = latestExeUrl;
+              if (modalBtn) modalBtn.href = latestExeUrl;
+              if (versionTag && release.tag_name) versionTag.textContent = `(${release.tag_name})`;
+
+              return latestExeUrl;
+            }
+          }
+        } catch (err) {
+          return null;
+        } finally {
+          latestReleasePromise = null;
+        }
+        return null;
+      })();
+
+      return latestReleasePromise;
+    }
+
+    async function handleWindowsDownload(e) {
+      if (e) e.preventDefault();
+      const modalBtn = document.getElementById('btnWindowsModalDownload');
+      if (modalBtn) modalBtn.style.pointerEvents = 'none';
+
+      const url = latestExeUrl || (await loadLatestWindowsRelease()) || FALLBACK_WINDOWS_URL;
+
+      if (modalBtn) modalBtn.style.pointerEvents = '';
+      closeWindowsModal();
+
+      const tempLink = document.createElement('a');
+      tempLink.href = url;
+      tempLink.setAttribute('download', '');
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+    }
+
     function openWindowsModal(e) {
       if (e) e.preventDefault();
+      loadLatestWindowsRelease();
       const modal = document.getElementById('windowsModal');
       if (modal) {
         modal.classList.add('open');
@@ -1850,6 +1918,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initLanguageSelector();
+      loadLatestWindowsRelease();
     });
 
     // Otimização do listener de Scroll com RequestAnimationFrame (elimina micro-stutter)
